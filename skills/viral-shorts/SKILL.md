@@ -1,12 +1,12 @@
 ---
 name: viral-shorts
-description: The marketing logic behind short videos (TikTok, Reels, YouTube Shorts) that people watch to the end and act on - one question, hook, buildup, payoff, proven formats, call to action, funnel, testing and reading the retention graph. Use it whenever the user wants a short video, promo, trailer, ad or social post to be more interesting, more viral or better at bringing players, buyers or followers, asks for a hook or a video idea, asks why a video did not get views, or says things like "תעשה את הסרטון מעניין", "סרטון ויראלי", "הוק", "רעיון לסרטון", "שיווק בסרטונים", "למה אין צפיות" - even if they never say the word "viral". Use it before writing a script or touching the edit.
+description: The marketing logic behind short videos (TikTok, Reels, YouTube Shorts) that people watch to the end and act on - one question, hook, buildup, payoff, proven formats, call to action, funnel, testing and reading the retention graph. Use it whenever the user wants a short video, promo, trailer, ad or social post to be more interesting, more viral or better at bringing buyers, followers or visitors, asks for a hook or a video idea, asks why a video did not get views, or says things like "תעשה את הסרטון מעניין", "סרטון ויראלי", "הוק", "רעיון לסרטון", "שיווק בסרטונים", "למה אין צפיות" - even if they never say the word "viral". Use it before writing a script or touching the edit.
 ---
 
 # Viral shorts: the marketing logic
 
-This skill decides *what* a short video says, in what order, and why anyone would stay. How it is
-filmed, drawn or edited is a separate matter and is not covered here.
+This skill decides *what* a short video says, in what order, and why anyone would stay. To edit or
+create the video itself, use the `code-video-editing` skill, which renders it with code.
 
 It was put together from 91 public reels of the marketing creator @robertmckeaveney (Instagram,
 August-December 2026), in our own words, and is not affiliated with him. Which reel taught what:
@@ -31,14 +31,13 @@ One main job per video, because they need different videos:
 |---|---|---|
 | Eyes | Broad, needs no context, the product is only *in* the scene | Views, watch time |
 | Followers | A series, a public challenge, a person with a story | Follows per 1,000 views |
-| Sales / players | Shows the product doing its thing and says where to get it | Clicks, visits, sales |
+| Sales | Shows the product doing its thing and says where to get it | Clicks, visits, sales |
 
 A video with huge reach can sell less than a small one that shows the product. The reverse holds too:
 on his page the videos that only talked about the product, a launch date or the work behind it got the
 smallest reach of all (tens of thousands), while challenges and useful lessons got millions. A healthy page makes
 mostly "eyes" videos and a smaller share of "sales" ones. The rare best case does all three: a viral
-format in which the product *is* the reason for the scene. For a game, that means the gameplay itself
-is the challenge.
+format in which the product *is* the reason for the scene.
 
 ## 2. Borrow a format, add a twist
 `proven format + your twist = your version`
@@ -63,7 +62,7 @@ His strongest "all three" videos share one skeleton:
 `scene everybody understands -> the scene itself causes the change -> the product in use -> one line: name + when/where`
 
 - The change must be *caused* by what we were already watching: the thing that was thrown lands and
-  is the product, the jump lands inside the game. A cut to an advert breaks the question; a change
+  is the product, the jump lands in the new outfit. A cut to an advert breaks the question; a change
   that answers it carries people over.
 - One thing stays the same across the change (object, movement, place in the picture), so the eye
   has something to hold.
@@ -81,10 +80,10 @@ His strongest "all three" videos share one skeleton:
 - Hook on several channels together: picture, words, voice, sound. The words add information to the
   picture; they do not describe it.
 - Layer the words. Each layer makes the question stronger:
-  1. topic ("snowboard tricks")
-  2. bold claim ("the hardest run in the game")
-  3. + what happens at the end ("...nobody lands the last one")
-  4. + a number ("5 tricks, 1 run")
+  1. topic ("packing a suitcase")
+  2. bold claim ("the hardest packing test")
+  3. + what happens at the end ("...the last item never fits")
+  4. + a number ("20 items, 1 bag")
   5. + a reason to believe ("try 37")
 - **So simple that it needs no thought.** If a tired person with no sound has to work it out, it is too
   clever. Simple is what people like, understand and send on.
@@ -120,7 +119,7 @@ His strongest "all three" videos share one skeleton:
 
 ## 6. One call to action
 One action, tied to what they just felt, after the value and never before it.
-"Can you land 5? *Game name* on Roblox" beats "like, follow, share and check the link".
+"Would yours close? *Product name*, link in bio" beats "like, follow, share and check the link".
 
 - **Ready before it works.** Have the link, the code or the game open and tested before publishing. One
   of his videos asked for a message to get a discount and brought about 29,000 of them, more than
@@ -166,7 +165,7 @@ Give each line 0, 1 or 2. Under 14 of 18, fix the lowest line first.
   they can follow. Say what the page stands for now and then.
 - **A hidden code makes people watch again.** Put a gift code for one second on something that belongs to the scene (a sign, a
   gate), do not announce it, and ask only at the end "Did you see the secret code?". A different code per video also shows which
-  video brought players. Never in a video that stays up for months, because the code will stop working.
+  video brought customers. Never in a video that stays up for months, because the code will stop working.
 - Compare a video with *your own* usual curve, not with other people's.
 - Hashtags, posting hour and fancy editing matter little. Hook, format and testing matter a lot.
 - He advises against the "boost post" button. That is his opinion, not a measured fact.
@@ -181,7 +180,7 @@ Reading the retention graph:
 | Small first dip, then nearly flat | Nothing | Make the next one in the same format |
 
 ## 10. A page that sells: two modes
-For a shop, a brand or a game that posts often.
+For a shop or a brand that posts often.
 
 **Mode 1, gather a crowd (before a launch or a restock).** This is where the biggest numbers are.
 - **A 7-9 second meme** ("POV: the friend who..."): the product is only what the person wears or plays.
@@ -201,14 +200,11 @@ For a shop, a brand or a game that posts often.
 
 Expect most posts to be ordinary: on that page one reel in eight passed a million, at about two a day.
 
-For a game: mode 1 is memes where the game is simply on screen, a pause game with your map, and a
-bridge into gameplay before an update; mode 2 is a code or an event with its real end date.
-
 ## What to hand over
 Write this first (short). Script and edit come from it:
 
 ```
-Job:        eyes / followers / players or buyers
+Job:        eyes / followers / buyers
 Question:   ...
 Format:     ... + our twist: ...
 Hook:       what happens | the words

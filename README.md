@@ -1,10 +1,12 @@
 # successful
 
-Claude Code skills: short-video marketing and building Roblox games.
+Claude Code skills: short-video marketing, editing video with code, and building Roblox games.
 
 | Skill | What it does |
 |---|---|
 | [viral-shorts](skills/viral-shorts) | What makes a short video watched and acted on, and how a shop page sells with them |
+| [viral-shorts-roblox](skills/viral-shorts-roblox) | The same, with an extra chapter for Roblox games |
+| [code-video-editing](skills/code-video-editing) | Editing or creating a video with code (Node and Edge/Chrome only), from Claude Code or Codex |
 | [roblox-game-design](skills/roblox-game-design) | Planning a Roblox simulator: core loop, economy, rebirths, rarity, screens, prices |
 | [roblox-studio-build](skills/roblox-studio-build) | Building and testing the game in Roblox Studio (Windows, Git Bash), with scripts |
 | [roblox-blender-art](skills/roblox-blender-art) | Modelling in Blender with Python and bringing the models into Studio |
@@ -12,7 +14,7 @@ Claude Code skills: short-video marketing and building Roblox games.
 
 ## Install
 
-Copy the folders inside `skills/` into `~/.claude/skills/` and start a new Claude Code session.
+Copy the folders inside `skills/` into `~/.claude/skills/` and start a new Claude Code session. For Codex, copy them into `~/.codex/skills/`.
 
 ## Notes
 
