@@ -11,7 +11,7 @@ filmed, drawn or edited is a separate matter and is not covered here.
 It was put together from 91 public reels of the marketing creator @robertmckeaveney (Instagram,
 August-December 2026), in our own words, and is not affiliated with him. Which reel taught what:
 `references/lessons.md`. Read it for an example, for the source of a rule, or to borrow a format.
-Section 10 comes from the 20 most viewed reels visible on the clothing page he co-owns,
+Section 10 comes from the all-time top 20 and a sale month of the clothing page he co-owns,
 @wantsandneedsbrand_ (also not affiliated): `references/wants-and-needs.md`. Read it when the job is
 selling a product.
 
@@ -72,8 +72,8 @@ His strongest "all three" videos share one skeleton:
 ### Join a wave, then stay on what works
 - Take a format while it is climbing, not after everyone is tired of it, and add your twist fast.
 - When one of yours works, make the second one in the same format before inventing a new one. His
-  follow-up did about two thirds of the first, far above a normal video. On the brand's page some
-  reruns did much less, so do not promise the same number.
+  follow-up did about two thirds of the first, far above a normal video. The brand's page reposts winners,
+  sometimes to the same height and sometimes far lower, so do not promise a number.
 
 ## 3. Hook (first 1-2 seconds)
 - Start in the middle of the action. No logo, no introduction.
@@ -180,26 +180,29 @@ Reading the retention graph:
 | Holds, then drops before the end | Payoff | Came too early, was given away, or did not answer the question |
 | Small first dip, then nearly flat | Nothing | Make the next one in the same format |
 
-## 10. A page that sells: a system, not single videos
-For a shop, a brand or a game that posts often:
+## 10. A page that sells: two modes
+For a shop, a brand or a game that posts often.
 
-- **Two piles.** A few reach videos with no offer (a skit, the story of who makes it, a challenge),
-  pinned at the top. Many offer videos under them.
-- **Build in three parts:** `new opening (5-10 s) -> turn -> stock shots of the product -> one offer`.
-  Film the product shots and one closing picture once, reuse them, and spend the effort on openings.
-- **Openings without a face** work: hands and an object from above, a drawing, paper, a phone screen.
-- **A choice the product must win:** spin a bottle, flip a coin, spin a wheel, trade against a pile of
-  money, tick a list. The viewer knows the winner and stays to see how. Rig it in plain sight, as a
+**Mode 1, gather a crowd (before a launch or a restock).** This is where the biggest numbers are.
+- **A 7-9 second meme** ("POV: the friend who..."): the product is only what the person wears or plays.
+  No product shot. The waitlist or date sits in the caption.
+- **A pause game:** a fixed picture, something passes through an outline, "who can stop it in time?".
+  What you want seen is in that frame.
+- **The bridge, 20-30 seconds:** a scene with a stake (a rolling car, a trick, a challenge) causes the
+  change to close product shots, then one card: the name and the date.
+- **Post a winner again** weeks later, even the same film with a new end card.
+
+**Mode 2, sell (during a sale).** Smaller numbers, but the offer is on screen.
+- `new opening without a face (hands, paper, a spinner) -> turn -> reused product shots -> one offer`.
+- **A choice the product must win:** bottle, coin, wheel, trade, checklist. Rig it in plain sight, as a
   joke; never present a staged result as real chance in a giveaway.
-- **Duel with a side:** put the product against something people already mock or argue about, and let
-  the loser get a punishment you can see.
-- **Make the thing:** draw it, cut it, bake it; the finished drawing or dish comes out as the product.
-- **One offer for the whole season**, the same words each time, with the date that makes it urgent.
-  Only a true discount and a true deadline.
-- **Rerun winners**, but expect less than the first time.
+- **Duel with a side:** the product against something people already argue about.
+- Only a true discount and a true deadline.
 
-For a game: the stock shots are three clips of gameplay, the offer is the game's name or a code, the
-duel is your pet, board or map against the boring one.
+Expect most posts to be ordinary: on that page one reel in eight passed a million, at about two a day.
+
+For a game: mode 1 is memes where the game is simply on screen, a pause game with your map, and a
+bridge into gameplay before an update; mode 2 is a code or an event with its real end date.
 
 ## What to hand over
 Write this first (short). Script and edit come from it:
