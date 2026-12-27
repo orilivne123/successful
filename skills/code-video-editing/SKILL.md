@@ -17,16 +17,15 @@ node <skill>/scripts/render.js --look video.mp4 16     -> video.look.jpg (16 sti
 node <skill>/scripts/render.js --look video.mp4 0,0.5,4.2   -> stills at exactly those seconds
 ```
 
-No install, no API key. Do not install FFmpeg, HyperFrames or anything else without asking.
+Cutting and drawing need no install and no key. Do not install FFmpeg, HyperFrames or anything else without asking.
 
 ## The job, in order
 
 1. **Look before cutting.** Run `--look` on every file and open the pictures. Write one line per file:
    what is in it, where the usable action is, where the dead air is.
-2. **Get the words.** The engine cannot hear words. Use, in this order: the user's script; an `.srt`
-   they have; a transcription tool already available, only after they agree that the audio is uploaded.
-   With none of these, cut by sound and picture and say the captions are missing. **Never invent what
-   somebody said.**
+2. **Get the words** with `voice.js transcribe` (see "Transcription and voice-over"). Read the `.txt`
+   and fix obvious mistakes in the `.words.json`, especially names and Hebrew. Without a key, use the
+   user's script or `.srt`, or cut by sound and picture. **Never invent what somebody said.**
 3. **Ask once, only what changes the edit**: which style (below), length, the one call to action.
    If the request already says, do not ask; pick and say what you picked.
 4. **Storyboard in text** before drawing: one row per sentence or beat - time, what is on screen, the
@@ -42,6 +41,29 @@ No install, no API key. Do not install FFmpeg, HyperFrames or anything else with
    `references/my-rules.md`. Read that file before every edit.
 
 For a video that will be published, offer 3-5 versions that differ only in the first 2 seconds.
+
+## Transcription and voice-over (ElevenLabs)
+
+```
+node <skill>/scripts/voice.js check
+node <skill>/scripts/voice.js transcribe take.mp4 he          -> take.words.json + take.txt
+node <skill>/scripts/voice.js say script.txt voice.mp3 [id]   -> voice.mp3 + voice.words.json
+node <skill>/scripts/voice.js voices
+```
+
+- The key is `ELEVENLABS_API_KEY`, or the one in `~/.elevenlabs/.env`. If `check` fails, run the sign-in
+  command it prints; the user approves in their own browser. Never ask for
+  the key in the chat, print it, or write it into a file of the project.
+- Transcription uploads the sound (not the picture); a voice-over uploads the text. Both use the
+  account's credits. Say so the first time, and do not regenerate a voice-over that did not change.
+- Models: `eleven_v4` for speech, `scribe_v3` for words. If the account refuses one, set
+  `ELEVENLABS_TTS_MODEL` or `ELEVENLABS_STT_MODEL` and check the current names in ElevenLabs' docs.
+- Captions for footage: put `"words": "take.words.json"` on each clip made from that take. The engine
+  moves the words with the cuts and the speed.
+- Voice-over: `"voice": {"src": "voice.mp3"}` and `"captions": "voice.words.json"` in the plan, then make
+  the clip lengths follow the word times in `voice.txt`. Lower `music.volume` to about 0.12 under it.
+  Write the script first, get the user's yes on it, then generate. Write numbers as words.
+- A cloned voice only of the user, or of someone who agreed.
 
 ## Styles that are working now
 
@@ -93,7 +115,7 @@ y 840). Outside it the app's own buttons cover the screen: decoration only.
 - Effects only where something visible causes them: `whoosh` on a cut or a big card moving, `pop` on a
   number or badge landing, `click` on a cursor click, `tick` on lines appearing, `riser` then `hit` once,
   on the payoff. Speech stays louder than music and effects (`music.volume` about 0.15-0.3).
-- Music only from a file the user may use. There is no voice-over of its own.
+- Music only from a file the user may use.
 
 ## The plan file
 
@@ -140,7 +162,9 @@ To use a picture inside a scene, load it at the top of the file: `const img = aw
 
 ## Limits
 
+- A transcription can be wrong; read it before it goes on screen.
+
 - Renders in real time; each cut can add about 0.1 s, so check the length and caption timing at the end of long edits.
 - Phone HEVC files may not open: ask for H.264 ("Most Compatible" on iPhone).
-- No transcription, background removal, voice-over or AI-generated footage. For those, or for very long
+- No background removal or AI-generated footage. For those, or for very long
   or many-take edits, tell the user what it needs (see `references/research.md`, "Heavier tools") and ask.

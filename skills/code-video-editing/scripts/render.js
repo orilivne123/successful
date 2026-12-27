@@ -8,7 +8,13 @@ const { spawn } = require('child_process');
 
 const args = process.argv.slice(2);
 let plan, root, out;
-if (args[0] === '--look') {
+if (args[0] === '--wav') {
+  if (!args[1]) fail('usage: node render.js --wav video.mp4');
+  const video = path.resolve(args[1]);
+  root = path.dirname(video);
+  out = video.replace(/\.[^.]+$/, '') + '.wav';
+  plan = { wav: path.basename(video) };
+} else if (args[0] === '--look') {
   if (!args[1]) fail('usage: node render.js --look video.mp4 [frames]');
   const video = path.resolve(args[1]);
   root = path.dirname(video);
@@ -23,6 +29,10 @@ if (args[0] === '--look') {
   plan = JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
   if (!Array.isArray(plan.clips) || !plan.clips.length) fail('the plan has no clips');
   out = path.resolve(root, plan.out || 'out.mp4');
+  // word lists may be given as file names
+  const read = name => JSON.parse(fs.readFileSync(path.resolve(root, name), 'utf8').replace(/^\uFEFF/, ''));
+  if (typeof plan.captions === 'string') plan.captions = read(plan.captions);
+  for (const c of plan.clips) if (typeof c.words === 'string') c.words = read(c.words);
 }
 
 function fail(message) { console.error(message); process.exit(1); }

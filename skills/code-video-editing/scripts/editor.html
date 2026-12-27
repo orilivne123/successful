@@ -141,6 +141,19 @@ async function look(plan) {
   await fetch('/out?type=image/jpeg', { method: 'POST', body: blob });
 }
 
+// the sound of a file as a small mono WAV, for transcription
+async function wav(plan) {
+  const rate = 16000, audio = await new OfflineAudioContext(1, 1, rate).decodeAudioData(await (await fetch(src(plan.wav))).arrayBuffer());
+  const n = audio.length, ch = Array.from({ length: audio.numberOfChannels }, (_, i) => audio.getChannelData(i));
+  const view = new DataView(new ArrayBuffer(44 + n * 2));
+  const tag = (o, s) => [...s].forEach((c, i) => view.setUint8(o + i, c.charCodeAt(0)));
+  tag(0, 'RIFF'); view.setUint32(4, 36 + n * 2, true); tag(8, 'WAVE'); tag(12, 'fmt '); view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true); view.setUint16(22, 1, true); view.setUint32(24, rate, true); view.setUint32(28, rate * 2, true);
+  view.setUint16(32, 2, true); view.setUint16(34, 16, true); tag(36, 'data'); view.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) { let s = 0; for (const c of ch) s += c[i]; s = Math.max(-1, Math.min(1, s / ch.length)); view.setInt16(44 + i * 2, s * 32767, true); }
+  await fetch('/out?type=audio/wav', { method: 'POST', body: view.buffer });
+}
+
 async function render(plan) {
   const W = plan.width || 1080, H = plan.height || 1920, fps = plan.fps || 30;
   const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H; document.body.append(canvas);
@@ -169,7 +182,18 @@ async function render(plan) {
   }
   const overlays = [];
   for (const o of plan.overlays || []) overlays.push({ ...o, draw: (await import(src(o.js))).default });
-  const gs = groups(plan.captions, plan.captionStyle?.words || 3);
+  // words timed in the source file follow their clip through cuts and speed changes
+  const spoken = [...(plan.captions || [])];
+  let start = 0;
+  for (const c of clips) {
+    for (const w of c.words || []) {
+      const mid = w.t + w.d / 2;
+      if (mid >= c.from && mid < c.to) spoken.push({ s: w.s, t: start + Math.max(0, w.t - c.from) / c.speed, d: Math.min(w.d, c.to - w.t) / c.speed });
+    }
+    start += c.dur;
+  }
+  spoken.sort((a, b) => a.t - b.t);
+  const gs = groups(spoken, plan.captionStyle?.words || 3);
   const effects = [...(plan.sfx || [])].sort((a, b) => a.t - b.t);
   const fire = T => { while (effects.length && effects[0].t <= T) { const x = effects.shift(); sfx(audio, mix, x.type, x.volume); } };
   let music;
@@ -177,6 +201,13 @@ async function render(plan) {
     const buffer = await audio.decodeAudioData(await (await fetch(src(plan.music.src))).arrayBuffer());
     const gain = audio.createGain(); gain.gain.value = plan.music.volume ?? 0.3;
     music = audio.createBufferSource(); music.buffer = buffer; music.loop = true; music.connect(gain).connect(mix);
+  }
+
+  let voice;
+  if (plan.voice) {
+    const buffer = await audio.decodeAudioData(await (await fetch(src(plan.voice.src))).arrayBuffer());
+    const gain = audio.createGain(); gain.gain.value = plan.voice.volume ?? 1;
+    voice = audio.createBufferSource(); voice.buffer = buffer; voice.connect(gain).connect(mix);
   }
 
   const stream = canvas.captureStream(fps);
@@ -207,7 +238,7 @@ async function render(plan) {
     paint(0);
     await audio.resume();
     if (clip.src) await clip.el.play();
-    if (!started) { rec.start(); music?.start(); started = true; } else rec.resume();
+    if (!started) { rec.start(); music?.start(); voice?.start(); started = true; } else rec.resume();
     if (clip.gain) {   // 30 ms fades, so a cut never clicks
       const v = clip.volume ?? 1, now = audio.currentTime;
       clip.gain.gain.setValueAtTime(0, now); clip.gain.gain.linearRampToValueAtTime(v, now + 0.03);
@@ -237,7 +268,7 @@ async function render(plan) {
 
 try {
   const plan = await (await fetch('/plan')).json();
-  await (plan.look ? look(plan) : render(plan));
+  await (plan.wav ? wav(plan) : plan.look ? look(plan) : render(plan));
 } catch (e) {
   await fetch('/error?m=' + encodeURIComponent(e.message || String(e)));
 }
